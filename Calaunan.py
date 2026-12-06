@@ -1,6 +1,5 @@
-"""
-Calaunan, Vernice Ilithyia N.
-"""
+#Calaunan, Vernice Ilithyia N.
+
 class Movie:
     def __init__(self, title, director, genre, release_year, rating, status):
         self.title = title
