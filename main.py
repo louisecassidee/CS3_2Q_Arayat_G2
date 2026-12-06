@@ -7,9 +7,9 @@ def main():
     watchlist = MovieWatchList()
     while True:
         print("---MOVIE WATCHLIST MENU:---")
-        print(f"1. Add\n2. Get\n 3. Get all\n 4. Remove\n 5. Count\n 6. Exit")
+        print(f"1. Add\n2. Get\n3. Get all\n4. Remove\n5. Count\n6. Exit")
         
-        choice = input("Select an action (Type 1-6 only)")
+        choice = input("Select an action (Type 1-6 only):")
         
         
         if choice == ("1"):
