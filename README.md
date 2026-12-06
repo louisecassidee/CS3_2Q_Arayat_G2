@@ -10,4 +10,5 @@ I am committed to the perpetuation of the human race and the preservation of the
 I finally envision myself as actively professing and operationalizing love of God, country, others, and self in all my goals, activities and achievements.
 
 # Louise Cassidy D. Panganiban
-insert paragraph
+I am the storm the raging cumulus looming over you two I'll go to the wind and say may joy abhor you.. no matter how strong your walls are made of stone.. I'll blow the roof tiles off your new home 
+(ako ang bagyo reference)
