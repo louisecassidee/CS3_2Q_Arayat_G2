@@ -1,0 +1,113 @@
+class Movie:
+    def __init__(self, title, director, genre, release_year, rating, status):
+        self.title = title
+        self.director = director
+        self.genre = genre
+        self.release_year = release_year
+        self.rating = rating
+        self.status = status
+
+    def __str__(self):
+        return f"{self.title} - {self.director}"
+        
+class MovieWatchList:
+  def __init__(self, name="My Watchlist"):
+    self.name = name
+    self.movies = []
+
+  def add(self, movie):
+    """Adds a Movie object to the collection."""
+    self.movies.append(movie)
+
+  def getBy(self, title):
+    """Retrieves a Movie object matching the given title (case-insensitive), or None if not found."""
+    for movie in self.movies:
+      if movie.title.lower() == title.lower():
+        return movie
+        
+  def getAll(self):
+    """Returns the list of all Movie objects in the collection."""
+    return self.movies
+
+  def removeBy(self, title):
+    """Removes a Movie object matching the given title. Returns True if removed, False other wise."""
+    for index, movie in enumerate(self.movies):
+      if movie.title.lower() == title.lower():
+        del self.movies[index]
+        return True
+    return False
+
+  def count(self):
+    """Returns the number of movies currently in the collection."""
+    return len(self.movies)
+
+def main():
+    watchlist = MovieWatchList()
+    while True:
+        print("---MOVIE WATCHLIST MENU:---")
+        print(f"1. Add\n2. Get\n3. Get all\n4. Remove\n5. Count\n6. Exit")
+        
+        choice = input("Select an action (Type 1-6 only):")
+        
+        
+        if choice == ("1"):
+            title = input("Enter film title:")
+            director = input("Enter film director/s:")
+            genre = input("Enter film genre:")
+            release_year = input("Enter release year:")
+            rating = input("Enter rating:")
+            watchq = input("Enter status (Completed / To Watch):")
+            new_movie = Movie(title, director, genre, release_year, rating, watchq)
+            watchlist.add(new_movie)
+            print(f"Added {title} to watchlist")
+            
+            
+        elif choice == ("2"):
+            search_title = input("Enter film title:")
+            find = watchlist.getBy(search_title)
+            
+            if find is not None:
+                print("Movie found:")
+                print(f"Title: {find.title}")
+                print(f"Directed by: {find.director}")
+                print(f"Genre: {find.genre}")
+                print(f"Release date: {find.release_year}")
+                print(f"Rating: {find.rating}")
+                print(f"Status: {find.status}")
+            else:
+                print(f"Title {search_title} not found in watchlist")
+                
+                
+        elif choice == ("3"):
+            movies = watchlist.getAll()
+            
+            if not movies:
+                print("Your watchlist is currently empty")
+            else:
+                print(f"---{watchlist.name}---")
+                for movie in movies:
+                    print(movie)
+                    
+                    
+        elif choice == ("4"):
+            remove_title = input("Enter film title to remove: ")
+            removed = watchlist.removeBy(remove_title)
+            
+            if removed:
+                print(f"Removed {remove_title} from watchlist")
+            else:
+                print(f"Title {remove_title} not found in watchlist")
+                
+        elif choice == ("5"):
+            total = watchlist.count()
+            print(f"Total movies in watchlist: {total}")
+            
+        elif choice == ("6"):
+            print("Closing watchlist.")
+            break
+        
+        else:
+            print("Invalid choice. Type 1,2, 3, 4, 5, or 6 only.")
+            
+if __name__ == "__main__":
+    main()
