@@ -10,7 +10,7 @@ class MovieWatchList:
     self.movies.append(movie)
 
   def getBy(self, title):
-    """Retrieves a Movie object matching the givem title (case-insensitive), or None if not found."""
+    """Retrieves a Movie object matching the given title (case-insensitive), or None if not found."""
     for movie in self.movies:
       if movie.title.lower() == title.lower():
         return movie
