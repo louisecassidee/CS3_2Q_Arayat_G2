@@ -1,7 +1,7 @@
 #Olaso, Aurasia Klayre L.
 
 class MovieWatchList:
-  def __init__(self, name="My Watchlist):
+  def __init__(self, name="My Watchlist"):
     self.name = name
     self.movies = []
 
