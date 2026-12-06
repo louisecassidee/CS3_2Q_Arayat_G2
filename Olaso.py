@@ -1,7 +1,9 @@
-Class MovieWatchList:
+#Olaso, Aurasia Klayre L.
+
+class MovieWatchList:
   def __init__(self, name="My Watchlist):
     self.name = name
-    self.moview = []
+    self.movies = []
 
   def add(self, movie):
     """Adds a Movie object to the collection."""
@@ -12,15 +14,17 @@ Class MovieWatchList:
     for movie in self.movies:
       if movie.title.lower() == title.lower():
         return movie
+        
   def getAll(self):
     """Returns the list of all Movie objects in the collection."""
     return self.movies
 
-  def remove pBy(self, title):
+  def removeBy(self, title):
     """Removes a Movie object matching the given title. Returns True if removed, False other wise."."
-    for index, mobpvie in enumerate(self.movies):
+    for index, movie in enumerate(self.movies):
       if movie.title.lower() == title.lower():
         del self.movies[index]
+        return True
     return False
 
   def count(self):
