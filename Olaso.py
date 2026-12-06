@@ -20,7 +20,7 @@ class MovieWatchList:
     return self.movies
 
   def removeBy(self, title):
-    """Removes a Movie object matching the given title. Returns True if removed, False other wise."."
+    """Removes a Movie object matching the given title. Returns True if removed, False other wise."""
     for index, movie in enumerate(self.movies):
       if movie.title.lower() == title.lower():
         del self.movies[index]
